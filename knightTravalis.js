@@ -3,10 +3,10 @@ export function knightTravalis() {
     function graph() {
         let my2dArr = [];
         
-        for (let i = 0; i < 7; i++) {
+        for (let i = 0; i < 8; i++) {
             my2dArr[i] = []
             
-            for (let j = 0; j < 7; j++) {
+            for (let j = 0; j < 8; j++) {
                 my2dArr[i][j] = vertex(i, j);
             }
         }
@@ -39,8 +39,8 @@ export function knightTravalis() {
     function buildAdjacencyList() {
         let map = new Map();
 
-        for (let i = 0; i < 7; i++) {
-            for (let j = 0; j < 7; j++) {
+        for (let i = 0; i < 8; i++) {
+            for (let j = 0; j < 8; j++) {
                 let currentVertex = my2dArr[i][j];
                 map.set(currentVertex, moveValidator(currentVertex));
             }
@@ -56,8 +56,8 @@ export function knightTravalis() {
 
     function visitedMap() {
         let map = new Map();
-        for (let i = 0; i < 7; i++) {
-            for (let j = 0; j < 7; j++) {
+        for (let i = 0; i < 8; i++) {
+            for (let j = 0; j < 88; j++) {
                 let currentVertex = my2dArr[i][j];
                 map.set(currentVertex, false);
             }
@@ -67,7 +67,7 @@ export function knightTravalis() {
     }
 
     function inBounds(i, j) {
-        if (i >= 0 && i < 7 && j >= 0 && j < 7) {
+        if (i >= 0 && i < 8 && j >= 0 && j < 8) {
             return true
         }
         return false;
@@ -85,8 +85,8 @@ export function knightTravalis() {
     }
 
     function knightMoves(start, target) {
-        if(start.row < 0 || start.row > 6 || start.col < 0 || start.col > 6 || target.row < 0 || target.row > 6 || target.col < 0 || target.col > 6) {
-            throw RangeError("Vertex rows and columns can only range from 0 to 6!");
+        if(start.row < 0 || start.row > 7 || start.col < 0 || start.col > 7 || target.row < 0 || target.row > 7 || target.col < 0 || target.col > 7) {
+            throw RangeError("Vertex rows and columns can only range from 0 to 7!");
         }
 
         let preMap = buildPredecessorMap();
